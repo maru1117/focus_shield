@@ -40,6 +40,18 @@ source install/setup.bash
 ros2 run focus_shield focus_shield
 ```
 
+launchファイルを使って起動する場合：
+
+```bash
+ros2 launch focus_shield focus_shield.launch.py
+```
+
+launchファイルでパラメータを指定して起動する場合の例：
+
+```bash
+ros2 launch focus_shield focus_shield.launch.py focus_duration_sec:=10 break_duration_sec:=4 enable_desktop_notification:=true
+```
+
 デスクトップ通知を有効にして実行する場合：
 
 ```bash
