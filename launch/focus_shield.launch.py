@@ -45,4 +45,3 @@ def generate_launch_description():
         enable_notify_arg,
         node,
     ])
-
