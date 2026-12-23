@@ -34,34 +34,34 @@
 ## ビルドと実行方法
 
 ```bash
-cd ~/ros2_ws
-colcon build --packages-select focus_shield
-source install/setup.bash
-ros2 run focus_shield focus_shield
+$ cd ~/ros2_ws
+$ colcon build --packages-select focus_shield
+$ source install/setup.bash
+$ ros2 run focus_shield focus_shield
 ```
 
 launchファイルを使って起動する場合：
 
 ```bash
-ros2 launch focus_shield focus_shield.launch.py
+$ ros2 launch focus_shield focus_shield.launch.py
 ```
 
 launchファイルでパラメータを指定して起動する場合の例：
 
 ```bash
-ros2 launch focus_shield focus_shield.launch.py focus_duration_sec:=10 break_duration_sec:=4 enable_desktop_notification:=true
+$ ros2 launch focus_shield focus_shield.launch.py focus_duration_sec:=10 break_duration_sec:=4 enable_desktop_notification:=true
 ```
 
 デスクトップ通知を有効にして実行する場合：
 
 ```bash
-ros2 run focus_shield focus_shield --ros-args -p enable_desktop_notification:=true
+$ ros2 run focus_shield focus_shield --ros-args -p enable_desktop_notification:=true
 ```
 
 動作確認などで時間を短くして実行する場合の例：
 
 ```bash
-ros2 run focus_shield focus_shield --ros-args -p focus_duration_sec:=10 -p break_duration_sec:=4
+$ ros2 run focus_shield focus_shield --ros-args -p focus_duration_sec:=10 -p break_duration_sec:=4
 ```
 
 ### 動作確認用コマンド例
@@ -69,15 +69,15 @@ ros2 run focus_shield focus_shield --ros-args -p focus_duration_sec:=10 -p break
 別ターミナルで状態や通知を確認：
 
 ```bash
-ros2 topic echo /focus_shield/status
-ros2 topic echo /focus_shield/alert
+$ ros2 topic echo /focus_shield/status
+$ ros2 topic echo /focus_shield/alert
 ```
 
 モードの開始・切り替え・リセット：
 
 ```bash
-ros2 service call /focus_shield/toggle_mode std_srvs/srv/Trigger "{}"
-ros2 service call /focus_shield/reset std_srvs/srv/Trigger "{}"
+$ ros2 service call /focus_shield/toggle_mode std_srvs/srv/Trigger "{}"
+$ ros2 service call /focus_shield/reset std_srvs/srv/Trigger "{}"
 ```
 
 ## 必要な環境
